@@ -153,19 +153,18 @@ a{color:var(--acc)}
 <div class="topbar"><div class="in"><a class="brand" href="#home"><span class="logo">UC</span> Discovery Engine</a><nav id="nav" aria-label="Pages"><a href="#home" data-p="home">Home</a><a href="#findings" data-p="findings">Findings</a><a href="#questions" data-p="questions">Brief questions</a><a href="#explore" data-p="explore">Explore posts</a><a href="#method" data-p="method">Method &amp; checks</a></nav></div></div>
 <header class="hero" id="hero"><div class="in herogrid"><div class="heroL"><span class="eyebrow">Rebooking discovery engine · Urban Company</span><h1>Why customers <span class="hl">do (or don't)</span> come back to Urban Company</h1><p id="hdr" class="lead">Loading…</p><div class="ctas"><button type="button" id="ctaTry">Try the engine</button><button type="button" id="ctaTour" class="ghost">Take a tour</button></div><div class="stats statsl2" id="stats"></div></div><div class="heroR"><div class="how card"><h3>How the engine works</h3><ol class="hw"><li><b>Paste</b><span>one review, a list, or a sample set</span></li><li><b>AI codes it</b><span>picks reasons from a fixed 25-reason codebook</span></li><li><b>Proof check</b><span>every reason needs an exact quote, or it is dropped</span></li><li><b>You see</b><span>mood, reasons, and what the post cannot tell</span></li></ol></div></div></div></header><main>
 <div class="page on" data-page="home"><div id="tryit"><section id="run"><h2 class="rh">Run it on a review</h2><p class="rs">Paste one review, a whole list, or load a sample. The AI codes it with the same 25-reason codebook, and every reason comes with an exact quote from the text.</p>
-<div class="tabs" role="tablist"><button type="button" class="tab on" data-p="try">Try the engine</button><button type="button" class="tab" data-p="own">Your data</button><button type="button" class="tab" data-p="shared">Shared data</button></div>
+<div class="tabs" role="tablist"><button type="button" class="tab on" data-p="try">Try the engine</button><button type="button" class="tab" data-p="own">Your data</button></div>
 <div class="pane on" id="try"><h2>Try the engine live</h2><p class="sub">Paste any public post about home services. The AI codes it with the same codebook, and every code must come with an exact quote from your text.</p>
   <div class="card">
     <label for="inp"><b>Post text</b> (15–1500 characters)</label>
     <textarea id="inp" placeholder="e.g. The AC technician came, but the leak returned in a week and support only sends a chatbot."></textarea>
-    <div class="row"><button id="go">Analyse this post</button><button id="ex" type="button" style="background:#fff;color:var(--acc);border:1px solid var(--acc)">Use an example</button></div>
+    <div class="row"><button id="go">Analyse this post</button><button id="ex" type="button" style="background:#fff;color:var(--acc);border:1px solid var(--acc)">Use an example</button><button id="shGo" type="button" style="background:#fff;color:var(--acc);border:1px solid var(--acc)">Analyse 30 random posts</button></div>
     <p class="note">Do not paste names, phone numbers or addresses.</p>
     <div id="out" aria-live="polite"></div>
   </div></div><div class="pane" id="own"><h2>Add your own dataset</h2><p class="sub">Paste posts (one per line) or upload a .csv or .txt file with a column called text, review or comment. Up to 30 posts at a time. Each is coded with the same codebook and quote check. Nothing is saved on the server.</p>
  <div class="card"><textarea id="bIn" placeholder="One post per line"></textarea>
  <div class="row"><input type="file" id="bFile" accept=".csv,.txt"><button id="bGo">Analyse all</button><button id="bDl" type="button" style="background:#fff;color:var(--acc);border:1px solid var(--acc)" disabled>Download results (CSV)</button></div>
- <p class="note" id="bStat"></p><div id="bSum"></div><div class="scroll" id="bOut"></div></div></div><div class="pane" id="shared"><h2>Shared dataset (from another Fellow, used with permission)</h2><p class="sub">Not collected by the author of this engine and <b>not included</b> in any count, score or the golden set above. It is kept separate so the engine can be run on it as a second, independent check.</p>
-<div class="card"><div id="shInfo"></div><div class="row"><button id="shGo" type="button">Load 30 random posts into the analyser</button></div><p class="note">Pressing the button fills the "Add your own dataset" box. Source and star rating are shown in the table here only; the AI does not see the rating.</p></div></div></section></div>
+ <p class="note" id="bStat"></p><div id="bSum"></div><div class="scroll" id="bOut"></div></div></div></section></div>
 <section id="funnelsec"><h2>Where a customer can drop out</h2><p class="sub">The brief's journey, with how many of the 174 in-scope posts mention a problem at each step. Tap a step for the plain-words meaning.</p><div class="funnel" id="funnel"></div><p class="note">A post can touch several steps. Public posts cannot see silent non-returners, so the first two steps are thin by design.</p></section>
 <section id="tour"><h2>Take a tour</h2><p class="sub">Five stops, about two minutes. Pick a step, or press Next.</p>
 <div class="card tourbox"><div class="tsteps" id="tsteps"></div><div class="tbody"><div class="tnum" id="tnum"></div><h3 id="ttitle"></h3><p id="ttext"></p><ul id="tlist"></ul><div class="row"><button type="button" id="tgo">Open this page</button><button type="button" class="ghost" id="tprev">Back</button><button type="button" class="ghost" id="tnext">Next</button></div></div></div></section></div><div class="page" data-page="findings"><div class="pagehead"><h1>Findings</h1><p>What the public posts say, ranked and checked.</p></div><div class="subnav" id="subnav"><button type="button" data-t="bias">Two biases</button><button type="button" data-t="opps">Opportunities</button><button type="button" data-t="decisive">Loud vs decisive</button><button type="button" data-t="compare">Returners vs leavers</button><button type="button" data-t="cats">Categories</button></div><section id="bias"><h2>How the engine handles the two biases</h2><p class="sub">The brief warns that public posts skew negative and that silent non-returners leave no trace.</p>
@@ -333,11 +332,11 @@ $("#bGo").onclick=async()=>{
  bRows=[];$("#bOut").innerHTML="";$("#bSum").innerHTML="";$("#bGo").disabled=true;$("#bDl").disabled=true;
  let done=0,idx=0;
  async function worker(){while(idx<L.length){const i=idx++;const t=L[i];let row={n:i+1,text:t,sentiment:"",stage:"",behaviour:"",codes:"",error:""};
-  try{const r=await fetch("api/analyze",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text:t.slice(0,1500)})});const j=await r.json();
-   if(!r.ok)row.error=j.error||"failed";else{const x=j.result;row.sentiment=x.sentiment;row.stage=x.journey_stage;row.behaviour=x.behaviour;row.codes=x.codes.map(c=>c.code).join(" ");row.ev=x.codes.map(c=>c.code+': "'+c.evidence+'"').join(" | ")}}
+  try{let r,j;for(let a=0;a<3;a++){r=await fetch("api/analyze",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text:t.slice(0,1500)})});j=await r.json();if(r.ok||![429,502,503].includes(r.status)||(j&&/Too many tries/.test(j.error||"")))break;await new Promise(z=>setTimeout(z,4000*(a+1)))}await new Promise(z=>setTimeout(z,600));
+   if(!r.ok)row.error=(j.error||"failed")+(j.detail?" ["+j.detail+"]":"");else{const x=j.result;row.sentiment=x.sentiment;row.stage=x.journey_stage;row.behaviour=x.behaviour;row.codes=x.codes.map(c=>c.code).join(" ");row.ev=x.codes.map(c=>c.code+': "'+c.evidence+'"').join(" | ")}}
   catch(e){row.error="network"}
   bRows[i]=row;done++;$("#bStat").textContent=`Analysed ${done} of ${L.length}…`}}
- await Promise.all([worker(),worker()]);
+ await worker();
  const ok=bRows.filter(r=>!r.error);
  $("#bStat").textContent=`Done. ${ok.length} analysed${ok.length<L.length?`, ${L.length-ok.length} failed`:""}.`;
  const m={};ok.forEach(r=>r.codes.split(" ").filter(Boolean).forEach(c=>m[c]=(m[c]||0)+1));
@@ -350,10 +349,7 @@ $("#bDl").onclick=()=>{const q=s=>'"'+String(s||"").replace(/"/g,'""')+'"';const
  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([c],{type:"text/csv"}));a.download="engine_results.csv";a.click()};
 fetch("data/codebook.json").then(r=>r.json()).then(cb=>{window.__lab=Object.fromEntries(cb.map(c=>[c.code,c.label]))});
 
-fetch("data/shared_dataset.json").then(r=>r.json()).then(d=>{const c={};d.forEach(r=>c[r.source]=(c[r.source]||0)+1);
- const low=d.filter(r=>r.source==="Play Store"&&+r.rating<=2).length,ps=d.filter(r=>r.source==="Play Store").length;
- $("#shInfo").innerHTML=`<p><b>${d.length}</b> posts: ${Object.entries(c).map(([k,v])=>k+" "+v).join(", ")}. Play Store posts rated 1–2★: ${Math.round(low/ps*100)}% (the real listing is about 4% one-star), so this sample over-represents complaints.</p>`;
- $("#shGo").onclick=()=>{const p=[...d].sort(()=>Math.random()-.5).slice(0,30);$("#bIn").value=p.map(r=>r.text.replace(/\s+/g," ")).join("\n");showPane("own")}});
+fetch("data/shared_dataset.json").then(r=>r.json()).then(d=>{$("#shGo").onclick=()=>{const p=[...d].sort(()=>Math.random()-.5).slice(0,30);$("#bIn").value=p.map(r=>r.text.replace(/\s+/g," ")).join("\n");showPane("own");$("#bGo").click()}});
 
 // ---- funnel
 (function(){Promise.all([fetch("data/corpus.json").then(r=>r.json())]).then(([all])=>{
@@ -362,7 +358,7 @@ fetch("data/shared_dataset.json").then(r=>r.json()).then(d=>{const c={};d.forEac
  const cnt=F.map(f=>S.filter(r=>f[2].some(c=>r.codes.includes(c))).length),mx=Math.max(...cnt,1);
  $("#funnel").innerHTML=F.map((f,i)=>`<div class="fstep" tabindex="0"><span class="n">${i+1}</span><span class="t"><b>${f[0]}</b><small>${f[1]}</small></span><span class="bar2"><i style="width:${cnt[i]/mx*100}%"></i></span><span class="c">${cnt[i]}</span></div>`).join("");
  document.querySelectorAll(".fstep").forEach(e=>e.onclick=()=>e.classList.toggle("open"))})})();
-const TOUR=[["Try the engine","Home","Paste a review and watch the AI code it","home",["Three tabs: Try the engine, Your data and Shared data","Every reason needs an exact quote","Download the results as a file"],"tryit"],
+const TOUR=[["Try the engine","Home","Paste a review and watch the AI code it","home",["Two tabs: Try the engine and Your data","Every reason needs an exact quote","Download the results as a file"],"tryit"],
 ["Where customers drop out","Home","Five steps from 'need arises' to 'counts as a rebooking'","home",["See how many posts hit each step","Early steps are thin: silent non-returners do not post"],"funnel"],
 ["Findings","Findings","What drives people away or back, ranked","findings",["Two biases and how the engine handles them","Opportunities, and loud vs decisive","Returners vs leavers","Categories"],null],
 ["Brief questions","Brief questions","Each question from the brief, answered or marked 'cannot tell'","questions",["Green = answered, amber = partly, red = cannot be seen in public posts"],null],
