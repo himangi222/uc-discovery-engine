@@ -78,6 +78,12 @@ async function callGemini(postText, opts = {}) {
   const t0 = Date.now();
   let res = await attempt(true);
   if (res.status === 400) res = await attempt(false); // some models reject JSON mode
+  // Busy or rate-limited? Wait a little and try again (up to 3 more times).
+  for (const wait of [1500, 3500, 6000]) {
+    if (![429, 500, 502, 503, 504].includes(res.status)) break;
+    await new Promise((r) => setTimeout(r, wait));
+    res = await attempt(true);
+  }
   if (!res.ok) {
     const detail = (await res.text()).slice(0, 300);
     const e = new Error("Gemini error " + res.status + ": " + detail);
