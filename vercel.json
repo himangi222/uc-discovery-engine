@@ -1,13 +1,10 @@
 {
- "functions": {
-  "api/analyze.js": {
-   "maxDuration": 30
-  },
-  "api/advise.js": {
-   "maxDuration": 30
-  },
-  "api/ai.js": {
-   "maxDuration": 30
+  "functions": {
+    "api/analyze.js": {
+      "maxDuration": 30
+    },
+    "api/ai.js": {
+      "maxDuration": 30
+    }
   }
- }
 }
