@@ -58,63 +58,145 @@ button:hover{background:var(--acc-d)}button:disabled{opacity:.55;cursor:not-allo
 ol.steps{padding-left:20px;margin:6px 0}ol.steps li{margin:6px 0}
 a{color:var(--acc)}:focus-visible{outline:3px solid #ffbf47;outline-offset:2px}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.tabs{display:flex;gap:8px;margin:0 0 12px;flex-wrap:wrap}.tab{background:#fff;color:var(--acc-d);border:1px solid var(--line)}.tab.on{background:var(--acc);color:#fff;border-color:var(--acc)}.pane{display:none}.pane.on{display:block}.pane>h2,.pane>.sub{display:none}
+
+header .hl{color:#ffd166}
+.page{display:none}.page.on{display:block}
+.pagehead{margin:26px 0 4px}.pagehead h1{margin:0;font-size:1.7rem;letter-spacing:-.02em}.pagehead p{margin:4px 0 0;color:var(--mute)}
+nav a{white-space:nowrap}nav a.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+#run{margin-top:-26px}#run>.card,#run .pane>.card{box-shadow:0 10px 30px rgba(47,36,128,.18)}
+#run>h2{margin-top:44px}
+.funnel{display:grid;gap:10px}
+.fstep{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px;cursor:pointer}
+.fstep .n{flex:0 0 34px;height:34px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-weight:700}
+.fstep .t{flex:1}.fstep .t b{display:block}.fstep .t small{color:var(--mute);display:none}.fstep.open .t small{display:block}
+.fstep .bar2{flex:0 0 38%;height:12px;background:var(--acc-l);border-radius:99px;overflow:hidden}.fstep .bar2 i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),#7b69ea);border-radius:99px}
+.fstep .c{flex:0 0 38px;text-align:right;font-weight:700}
+.tour{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}.tcard{display:flex;flex-direction:column;gap:4px;text-decoration:none;color:var(--ink)}.tcard .ico{font-size:1.6rem}.tcard span:last-child{color:var(--mute);font-size:.92rem}.tcard:hover{border-color:var(--acc)}
+.donutwrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.statsl .stat{background:#fff;border:1px solid var(--line);box-shadow:0 1px 2px rgba(47,36,128,.05)}.statsl .stat b{color:var(--acc-d)}.statsl .stat span{color:var(--mute)}#run{margin-top:-20px}header{padding-bottom:56px}
+
+.topbar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.topbar .in{max-width:1080px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;color:var(--acc-d);text-decoration:none;letter-spacing:-.01em}.logo{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:var(--acc);color:#fff;font-size:.8rem}
+#nav{position:static;display:flex;flex-wrap:wrap;gap:4px;overflow:visible;padding:0;margin:0;background:none;border:0;backdrop-filter:none}
+#nav a{border:0;background:none;padding:7px 12px;border-radius:10px;font-weight:600}#nav a:hover{background:var(--acc-l)}#nav a.on{background:var(--acc);color:#fff}
+@media(max-width:640px){.topbar .in{flex-direction:column;align-items:stretch}#nav{display:grid;grid-template-columns:repeat(3,1fr)}#nav a{text-align:center;font-size:.85rem;padding:7px 4px;background:var(--acc-l)}}
+.hero{padding:34px 18px 40px}.hero .in{max-width:1080px}
+.herogrid{display:grid;gap:22px;grid-template-columns:1fr}
+@media(min-width:900px){.herogrid{grid-template-columns:1.05fr 1fr;align-items:center;gap:36px}}
+.hero h1{font-size:clamp(1.8rem,5vw,2.8rem)}.lead{font-size:1rem;color:#e4e0fb}
+.statsl2{grid-template-columns:repeat(2,1fr);max-width:none;margin-top:18px}@media(min-width:520px){.statsl2{grid-template-columns:repeat(4,1fr)}}
+.statsl2 .stat{padding:10px 12px}.statsl2 .stat b{font-size:1.35rem}
+.heroR #run{margin:0}.heroR #run>.tabs,.heroR .pane>.card{box-shadow:none}
+.heroR{background:#fff;color:var(--ink);border-radius:22px;padding:18px;box-shadow:0 20px 50px rgba(20,10,80,.35)}
+#run>h2.rh{margin:0 0 2px!important;font-size:1.3rem}.heroR #run .pane>.card,.heroR #run>.card{box-shadow:none!important;border:0}.rs{margin:0 0 12px;color:var(--mute);font-size:.95rem}
+.heroR .card{border:0;padding:0;box-shadow:none;margin:0}.heroR textarea{min-height:120px}
+.heroR .tab{padding:8px 14px;font-size:.9rem}
+.heroR #out,.heroR #bOut,.heroR #bSum{max-height:320px;overflow:auto}
+main{max-width:1080px}.page .grid{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+@media(min-width:900px){#opps .card,#decisive .card,#compare .card,#cats .card{padding:22px}}
+
+.ctas{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.ctas button{padding:13px 26px;font-size:1.05rem;border-radius:14px;background:#ffd166;color:#2f2480}.ctas button:hover{background:#ffc23d}
+.ctas button.ghost,button.ghost{background:transparent;color:inherit;border:1px solid currentColor}
+.ctas button.ghost{color:#fff;border-color:rgba(255,255,255,.7)}.ctas button.ghost:hover{background:rgba(255,255,255,.14)}
+button.ghost{color:var(--acc-d);border:1px solid var(--acc)}button.ghost:hover{background:var(--acc-l)}
+.how{background:#fff;color:var(--ink);padding:20px}.how h3{margin:0 0 12px;font-size:1.15rem;color:var(--acc-d)}
+.hw{list-style:none;margin:0;padding:0;counter-reset:s;display:grid;gap:12px}.hw li{counter-increment:s;display:grid;grid-template-columns:34px 1fr;column-gap:12px;align-items:start}
+.hw li:before{content:counter(s);grid-row:span 2;width:34px;height:34px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-weight:700}
+.hw li span{color:var(--mute);font-size:.93rem}
+.heroR{background:none;padding:0;box-shadow:none;border-radius:0}.heroR .how{box-shadow:0 20px 50px rgba(20,10,80,.35);border:0}
+#tryit{scroll-margin-top:80px;margin-top:6px}#tryit #run{margin-top:30px}
+#tryit #run>.tabs{margin-top:4px}
+#tryit .pane>.card{box-shadow:0 10px 30px rgba(47,36,128,.12)}
+.tourbox{display:grid;gap:0;padding:0;overflow:hidden}@media(min-width:760px){.tourbox{grid-template-columns:260px 1fr}}
+.tsteps{display:flex;flex-direction:column;border-right:1px solid var(--line);background:#faf9ff}
+@media(max-width:759px){.tsteps{flex-direction:row;flex-wrap:wrap;border-right:0;border-bottom:1px solid var(--line);padding:8px;gap:6px}}
+.tsteps button{background:none;color:var(--ink);text-align:left;border-radius:0;padding:14px 16px;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:center;font-weight:600}
+@media(max-width:759px){.tsteps button{border:1px solid var(--line);border-radius:10px;padding:8px 12px}}
+.tsteps button i{font-style:normal;width:26px;height:26px;border-radius:50%;background:var(--acc-l);color:var(--acc-d);display:grid;place-items:center;font-size:.85rem;flex:0 0 26px}
+.tsteps button.on{background:var(--acc);color:#fff}.tsteps button.on i{background:#fff;color:var(--acc-d)}
+.tbody{padding:22px}.tnum{color:var(--acc);font-weight:700;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase}.tbody h3{margin:4px 0 8px;font-size:1.35rem}.tbody ul{margin:8px 0 16px;padding-left:20px;color:var(--mute)}
+.heroR .card.how{padding:22px!important;background:#fff}
+/* ---- Urban Company aesthetic: black and white, one violet accent ---- */
+:root{--bg:#f6f6f6;--card:#fff;--ink:#0f0f0f;--mute:#5f5f5f;--line:#e6e6e6;--acc:#6e42e5;--acc-d:#0f0f0f;--acc-l:#f0ecfd}
+body{font-family:"Inter","Helvetica Neue",Arial,system-ui,sans-serif}
+.topbar{background:#fff}.logo{background:#0f0f0f;color:#fff;border-radius:8px}
+#nav a{color:#0f0f0f}#nav a:hover{background:#f1f1f1}#nav a.on{background:#0f0f0f;color:#fff}
+@media(max-width:640px){#nav a{background:#f1f1f1}#nav a.on{background:#0f0f0f}}
+header.hero{background:#fff;color:#0f0f0f;border-bottom:1px solid var(--line)}
+header.hero h1{color:#0f0f0f;font-weight:800;letter-spacing:-.03em}header .hl{color:var(--acc)}
+header .eyebrow{background:#f1f1f1;color:#3c3c3c}.lead{color:var(--mute)!important}
+.statsl2 .stat{background:#f6f6f6;border:1px solid var(--line)}.statsl2 .stat b{color:#0f0f0f}.statsl2 .stat span{color:var(--mute)}
+.ctas button{background:#0f0f0f;color:#fff}.ctas button:hover{background:#2b2b2b}
+.ctas button.ghost{background:#fff;color:#0f0f0f;border:1px solid #0f0f0f}.ctas button.ghost:hover{background:#f1f1f1}
+.heroR .card.how{background:#f6f6f6!important;box-shadow:none!important;border:1px solid var(--line)}
+.how h3{color:#0f0f0f}.hw li:before{background:#0f0f0f}
+button{background:#0f0f0f;color:#fff}button:hover{background:#2b2b2b}
+button.ghost{background:#fff;color:#0f0f0f;border:1px solid #0f0f0f}button.ghost:hover{background:#f1f1f1}
+.tab{background:#fff;color:#0f0f0f;border:1px solid var(--line)}.tab.on{background:#0f0f0f;color:#fff;border-color:#0f0f0f}
+.card{box-shadow:none;border-radius:16px}#tryit .pane>.card{box-shadow:none;border:1px solid var(--line)}
+.kpi{color:#0f0f0f}th{background:#f1f1f1;color:#0f0f0f}
+.chip{background:#f1ecfd;border-color:#ddd2fb;color:#3a1fa8}
+.fstep .n,.tsteps button.on{background:#0f0f0f}.tsteps button.on i{color:#0f0f0f}.tsteps button i{background:#f1f1f1;color:#0f0f0f}
+.tbody .tnum{color:var(--acc)}
+details.card summary:before{background:#f1f1f1;color:#0f0f0f}
+.pagehead h1{letter-spacing:-.03em}
+textarea:focus,select:focus{border-color:#0f0f0f}
+a{color:var(--acc)}
+.subnav{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}.subnav button{background:#fff;color:#0f0f0f;border:1px solid var(--line);padding:8px 14px;border-radius:999px;font-weight:600;font-size:.9rem}.subnav button:hover{background:#0f0f0f;color:#fff}
+.page section{scroll-margin-top:84px}
 </style>
 </head>
 <body>
-<header><div class="in">
-  <span class="eyebrow">Rebooking discovery engine</span>
-  <h1>Why customers do (or don't) come back to Urban Company</h1>
-  <p id="hdr">Loading…</p>
-  <div class="stats" id="stats"></div>
-</div></header>
-<main>
-<nav aria-label="Sections">
-  <a href="#bias">Two biases</a><a href="#questions">Brief questions</a><a href="#opps">Opportunities</a><a href="#decisive">Loud vs decisive</a>
-  <a href="#compare">Returners vs leavers</a><a href="#cats">Categories</a><a href="#try">Try the engine</a><a href="#own">Your data</a> <a href="#shared">Shared data</a><a href="#explore">Explore posts</a><a href="#method">Method &amp; checks</a>
-</nav>
-<p class="note">Public posts only. Nothing here is a rebooking rate: no post shows a first and a second booking date.</p>
-
-<section id="bias"><h2>How the engine handles the two biases</h2><p class="sub">The brief warns that public posts skew negative and that silent non-returners leave no trace.</p>
-  <div class="grid" id="biasCards"></div></section>
-
-<section id="questions"><h2>The brief's questions, one card each</h2><p class="sub">Each card says whether public posts can answer it. Tap a card to open it.</p><div id="qcards"></div></section>
-
-<section id="opps"><h2>Where the opportunity is</h2><p class="sub">Score = posts with this problem × how often it ends the relationship (1–3) × how much a customer-side tool could help without prices, discounts or acting on accounts (1–3). Verified posts only. A way to compare, not an estimate of impact.</p>
-  <div class="card" id="oppBars"></div></section>
-
-<section id="decisive"><h2>Loud vs decisive: what posts talk about, and what shows up when people discuss coming back</h2>
-<p class="sub">Blue = share of all verified posts. Orange = share of the posts where the writer states they came back, left or switched. A topic that is loud but not decisive is a weaker place to work on the 90-day metric. Small group, so directional only.</p>
-<div class="card scroll" id="decBox">Loading…</div><p class="note" id="decNote"></p></section>
-
-<section id="compare"><h2>Returners vs leavers, in their own words</h2><p class="sub">Posts where the writer states repeat use vs posts where they state they left. Small groups, so directional only.</p><div class="card scroll" id="cmp"></div></section>
-
-<section id="cats"><h2>By service category</h2><div class="card scroll" id="catTable"></div>
-  <p class="note">City, household type and how the customer first found Urban Company are almost never stated in public posts. The engine records them as "not stated" instead of guessing, and the survey asks them directly.</p></section>
-
-<section id="try"><h2>Try the engine live</h2><p class="sub">Paste any public post about home services. The AI codes it with the same codebook, and every code must come with an exact quote from your text.</p>
+<div class="topbar"><div class="in"><a class="brand" href="#home"><span class="logo">UC</span> Discovery Engine</a><nav id="nav" aria-label="Pages"><a href="#home" data-p="home">Home</a><a href="#findings" data-p="findings">Findings</a><a href="#questions" data-p="questions">Brief questions</a><a href="#explore" data-p="explore">Explore posts</a><a href="#method" data-p="method">Method &amp; checks</a></nav></div></div>
+<header class="hero" id="hero"><div class="in herogrid"><div class="heroL"><span class="eyebrow">Rebooking discovery engine · Urban Company</span><h1>Why customers <span class="hl">do (or don't)</span> come back to Urban Company</h1><p id="hdr" class="lead">Loading…</p><div class="ctas"><button type="button" id="ctaTry">Try the engine</button><button type="button" id="ctaTour" class="ghost">Take a tour</button></div><div class="stats statsl2" id="stats"></div></div><div class="heroR"><div class="how card"><h3>How the engine works</h3><ol class="hw"><li><b>Paste</b><span>one review, a list, or a sample set</span></li><li><b>AI codes it</b><span>picks reasons from a fixed 25-reason codebook</span></li><li><b>Proof check</b><span>every reason needs an exact quote, or it is dropped</span></li><li><b>You see</b><span>mood, reasons, and what the post cannot tell</span></li></ol></div></div></div></header><main>
+<div class="page on" data-page="home"><div id="tryit"><section id="run"><h2 class="rh">Run it on a review</h2><p class="rs">Paste one review, a whole list, or load a sample. The AI codes it with the same 25-reason codebook, and every reason comes with an exact quote from the text.</p>
+<div class="tabs" role="tablist"><button type="button" class="tab on" data-p="try">Try the engine</button><button type="button" class="tab" data-p="own">Your data</button><button type="button" class="tab" data-p="shared">Shared data</button></div>
+<div class="pane on" id="try"><h2>Try the engine live</h2><p class="sub">Paste any public post about home services. The AI codes it with the same codebook, and every code must come with an exact quote from your text.</p>
   <div class="card">
     <label for="inp"><b>Post text</b> (15–1500 characters)</label>
     <textarea id="inp" placeholder="e.g. The AC technician came, but the leak returned in a week and support only sends a chatbot."></textarea>
     <div class="row"><button id="go">Analyse this post</button><button id="ex" type="button" style="background:#fff;color:var(--acc);border:1px solid var(--acc)">Use an example</button></div>
     <p class="note">Do not paste names, phone numbers or addresses.</p>
     <div id="out" aria-live="polite"></div>
-  </div></section>
-
-<section id="own"><h2>Add your own dataset</h2><p class="sub">Paste posts (one per line) or upload a .csv or .txt file with a column called text, review or comment. Up to 30 posts at a time. Each is coded with the same codebook and quote check. Nothing is saved on the server.</p>
+  </div></div><div class="pane" id="own"><h2>Add your own dataset</h2><p class="sub">Paste posts (one per line) or upload a .csv or .txt file with a column called text, review or comment. Up to 30 posts at a time. Each is coded with the same codebook and quote check. Nothing is saved on the server.</p>
  <div class="card"><textarea id="bIn" placeholder="One post per line"></textarea>
  <div class="row"><input type="file" id="bFile" accept=".csv,.txt"><button id="bGo">Analyse all</button><button id="bDl" type="button" style="background:#fff;color:var(--acc);border:1px solid var(--acc)" disabled>Download results (CSV)</button></div>
- <p class="note" id="bStat"></p><div id="bSum"></div><div class="scroll" id="bOut"></div></div></section>
-<section id="shared"><h2>Shared dataset (from another Fellow, used with permission)</h2><p class="sub">Not collected by the author of this engine and <b>not included</b> in any count, score or the golden set above. It is kept separate so the engine can be run on it as a second, independent check.</p>
-<div class="card"><div id="shInfo"></div><div class="row"><button id="shGo" type="button">Load 30 random posts into the analyser</button></div><p class="note">Pressing the button fills the "Add your own dataset" box. Source and star rating are shown in the table here only; the AI does not see the rating.</p></div></section>
-<section id="explore"><h2>Explore the posts</h2>
+ <p class="note" id="bStat"></p><div id="bSum"></div><div class="scroll" id="bOut"></div></div></div><div class="pane" id="shared"><h2>Shared dataset (from another Fellow, used with permission)</h2><p class="sub">Not collected by the author of this engine and <b>not included</b> in any count, score or the golden set above. It is kept separate so the engine can be run on it as a second, independent check.</p>
+<div class="card"><div id="shInfo"></div><div class="row"><button id="shGo" type="button">Load 30 random posts into the analyser</button></div><p class="note">Pressing the button fills the "Add your own dataset" box. Source and star rating are shown in the table here only; the AI does not see the rating.</p></div></div></section></div>
+<section id="funnelsec"><h2>Where a customer can drop out</h2><p class="sub">The brief's journey, with how many of the 174 in-scope posts mention a problem at each step. Tap a step for the plain-words meaning.</p><div class="funnel" id="funnel"></div><p class="note">A post can touch several steps. Public posts cannot see silent non-returners, so the first two steps are thin by design.</p></section>
+<section id="tour"><h2>Take a tour</h2><p class="sub">Five stops, about two minutes. Pick a step, or press Next.</p>
+<div class="card tourbox"><div class="tsteps" id="tsteps"></div><div class="tbody"><div class="tnum" id="tnum"></div><h3 id="ttitle"></h3><p id="ttext"></p><ul id="tlist"></ul><div class="row"><button type="button" id="tgo">Open this page</button><button type="button" class="ghost" id="tprev">Back</button><button type="button" class="ghost" id="tnext">Next</button></div></div></div></section></div><div class="page" data-page="findings"><div class="pagehead"><h1>Findings</h1><p>What the public posts say, ranked and checked.</p></div><div class="subnav" id="subnav"><button type="button" data-t="bias">Two biases</button><button type="button" data-t="opps">Opportunities</button><button type="button" data-t="decisive">Loud vs decisive</button><button type="button" data-t="compare">Returners vs leavers</button><button type="button" data-t="cats">Categories</button></div><section id="bias"><h2>How the engine handles the two biases</h2><p class="sub">The brief warns that public posts skew negative and that silent non-returners leave no trace.</p>
+  <div class="grid" id="biasCards"></div></section>
+<section id="opps"><h2>Where the opportunity is</h2><p class="sub">Score = posts with this problem × how often it ends the relationship (1–3) × how much a customer-side tool could help without prices, discounts or acting on accounts (1–3). Verified posts only. A way to compare, not an estimate of impact.</p>
+  <div class="card" id="oppBars"></div></section>
+<section id="decisive"><h2>Loud vs decisive: what posts talk about, and what shows up when people discuss coming back</h2>
+<p class="sub">Blue = share of all verified posts. Orange = share of the posts where the writer states they came back, left or switched. A topic that is loud but not decisive is a weaker place to work on the 90-day metric. Small group, so directional only.</p>
+<div class="card scroll" id="decBox">Loading…</div><p class="note" id="decNote"></p></section>
+<section id="compare"><h2>Returners vs leavers, in their own words</h2><p class="sub">Posts where the writer states repeat use vs posts where they state they left. Small groups, so directional only.</p><div class="card scroll" id="cmp"></div></section>
+<section id="cats"><h2>By service category</h2><div class="card scroll" id="catTable"></div>
+  <p class="note">City, household type and how the customer first found Urban Company are almost never stated in public posts. The engine records them as "not stated" instead of guessing, and the survey asks them directly.</p></section>
+</div><div class="page" data-page="questions"><div class="pagehead"><h1>The brief's questions</h1><p>One card each. Green = answered, amber = partly, red = cannot be seen in public posts.</p></div><section id="questions"><h2>The brief's questions, one card each</h2><p class="sub">Each card says whether public posts can answer it. Tap a card to open it.</p><div id="qcards"></div></section>
+</div><div class="page" data-page="explore"><div class="pagehead"><h1>Explore the posts</h1><p>Filter the 235 collected posts.</p></div><section id="explore"><h2>Explore the posts</h2>
   <div class="row">
     <label>Source <select id="fSrc"></select></label>
     <label>Category <select id="fCat"></select></label>
     <label>Reason <select id="fCode"></select></label>
   </div>
   <p class="note" id="exCount"></p><div id="exList"></div></section>
+</div><div class="page" data-page="method"><div class="pagehead"><h1>Method &amp; checks</h1><p>How it was built, how accurate it is, what it cannot do.</p></div><section id="method"><h2>Method and quality checks</h2><div class="card" id="methodBox"></div></section>
+</div>
 
-<section id="method"><h2>Method and quality checks</h2><div class="card" id="methodBox"></div></section>
+
+
+
+
+
+
+
+
 </main>
 
 <script>
@@ -140,14 +222,13 @@ function init(all,cb,val){
   $("#biasCards").innerHTML=`
    <div class="card"><span class="tag t-part">Bias 1 · Negativity</span>
     <div class="kpi">${Math.round(neg/S.length*100)}% negative</div>
-    <div class="stack" role="img" aria-label="Negative ${neg}, mixed or neutral ${mix}, positive ${pos}">
-      <span style="width:${neg/S.length*100}%;background:#b3261e"></span><span style="width:${mix/S.length*100}%;background:#8a8a85"></span><span style="width:${pos/S.length*100}%;background:#146c43"></span></div>
-    <div class="legend"><span><i style="background:#b3261e"></i>Negative ${neg}</span><span><i style="background:#8a8a85"></i>Mixed/neutral ${mix}</span><span><i style="background:#146c43"></i>Positive ${pos}</span></div>
+    <div class="donutwrap"><svg width="120" height="120" viewBox="0 0 42 42" role="img" aria-label="Negative ${neg}, mixed or neutral ${mix}, positive ${pos}">${[[neg,"#b3261e"],[mix,"#8a8a85"],[pos,"#146c43"]].reduce((a,[v,c])=>{const p=v/S.length*100;a.s+=`<circle cx="21" cy="21" r="15.9" fill="none" stroke="${c}" stroke-width="6" stroke-dasharray="${p} ${100-p}" stroke-dashoffset="${25-a.o}"/>`;a.o+=p;return a},{s:"",o:0}).s}<text x="21" y="23.5" text-anchor="middle" font-size="7" font-weight="700" fill="#2f2480">${Math.round(neg/S.length*100)}%</text></svg>
+    <div class="legend" style="flex-direction:column;gap:6px"><span><i style="background:#b3261e"></i>Negative ${neg}</span><span><i style="background:#8a8a85"></i>Mixed/neutral ${mix}</span><span><i style="background:#146c43"></i>Positive ${pos}</span></div></div>
     <p>How the engine handles it: it never reports a complaint share as a satisfaction rate; it codes <b>retention drivers</b> (P1–P5) next to problems, and reads the ${rep} posts that state repeat use separately (see "Returners vs leavers").</p></div>
    <div class="card"><span class="tag t-no">Bias 2 · Silent non-returners</span>
     <div class="kpi">${noNeed} of ${S.length}</div>
-    <p>posts say "I had no need" or "I forgot Urban Company". People who simply never came back do not write posts, so public data cannot see them.</p>
-    <p>How the engine handles it: it marks those questions <b>"not observable"</b>, shows zero rather than guessing, and routes them to the Round 1 survey and interviews.</p></div>`;
+    <p>posts say "I had no need" or "I forgot Urban Company" (zero is expected: someone with no need does not write a review). People who simply never came back do not write posts, so public data cannot see them.</p>
+    <p>How the engine handles it: it marks those questions <b>"not observable"</b>, shows zero rather than guessing, and routes them to the survey and interviews.</p></div>`;
 
   // ---- question cards
   const quote=(r)=>`<div class="quote">${esc(r.text.slice(0,190))}${r.text.length>190?"…":""}<small>${esc(r.source.split(" (")[0])} · ${esc(r.id)}</small></div>`;
@@ -209,10 +290,13 @@ function init(all,cb,val){
    <li><b>Compare and rank:</b> counts by reason, category and stated behaviour; opportunity score as above.</li>
    <li><b>Account for bias:</b> see the top of this page.</li></ol>
    <h3 style="font-size:1.05rem">Quality checks</h3>
-   <p>Human golden set: ${val.goldenLabelled?`${val.goldenLabelled} posts hand-labelled blind (the labeller did not see the AI's codes). The reason she chose was among the AI's codes for <b>${val.lenient} of ${val.goldenLabelled} (${Math.round(val.lenient/val.goldenLabelled*100)}%)</b>; it was the AI's <i>first</i> code for ${val.strict} (${Math.round(val.strict/val.goldenLabelled*100)}%); sentiment matched ${val.sentiment} (${Math.round(val.sentiment/val.goldenLabelled*100)}%). Read the AI's code list, not just its first code. Only 20 posts, so rough.</p><ul>${val.misses.map(m=>`<li><b>${m.id}</b>: human ${esc(m.you)}; AI ${esc(m.ai)}. ${esc(m.note)}</li>`).join("")}</ul>`:"<b>pending</b>."}
+   <p>Human golden set: ${val.goldenLabelled?`${val.goldenLabelled} posts hand-labelled blind (the labeller did not see the AI's codes). The reason the labeller chose was among the AI's codes for <b>${val.lenient} of ${val.goldenLabelled} (${Math.round(val.lenient/val.goldenLabelled*100)}%)</b>; it was the AI's <i>first</i> code for ${val.strict} (${Math.round(val.strict/val.goldenLabelled*100)}%); sentiment matched ${val.sentiment} (${Math.round(val.sentiment/val.goldenLabelled*100)}%). Read the AI's code list, not just its first code. Only 20 posts, so rough.</p><ul>${val.misses.map(m=>`<li><b>${m.id}</b>: human ${esc(m.you)}; AI ${esc(m.ai)}. ${esc(m.note)}</li>`).join("")}</ul>`:"<b>pending</b>."}
    <p>Errors already caught in earlier AI analysis are listed in the Evidence Log.</p>
    <p class="note">Limits: self-selected posts; star ratings not readable in screenshots; staff and reviewer names removed; 11 web-indexed posts are shown but not used in scores.</p>`;
 }
+
+function showPane(p){document.querySelectorAll(".pane").forEach(e=>e.classList.toggle("on",e.id===p));document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("on",b.dataset.p===p))}
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>showPane(b.dataset.p));
 
 // ---- live tool
 $("#ex").onclick=()=>{$("#inp").value="I booked AC servicing and the technician was fine, but the leak came back after a week. The warranty claim keeps getting closed by a chatbot and nobody calls me. I will call a local mechanic next time."};
@@ -265,7 +349,38 @@ fetch("data/codebook.json").then(r=>r.json()).then(cb=>{window.__lab=Object.from
 fetch("data/shared_dataset.json").then(r=>r.json()).then(d=>{const c={};d.forEach(r=>c[r.source]=(c[r.source]||0)+1);
  const low=d.filter(r=>r.source==="Play Store"&&+r.rating<=2).length,ps=d.filter(r=>r.source==="Play Store").length;
  $("#shInfo").innerHTML=`<p><b>${d.length}</b> posts: ${Object.entries(c).map(([k,v])=>k+" "+v).join(", ")}. Play Store posts rated 1–2★: ${Math.round(low/ps*100)}% (the real listing is about 4% one-star), so this sample over-represents complaints.</p>`;
- $("#shGo").onclick=()=>{const p=[...d].sort(()=>Math.random()-.5).slice(0,30);$("#bIn").value=p.map(r=>r.text.replace(/\s+/g," ")).join("\n");location.hash="own"}});
+ $("#shGo").onclick=()=>{const p=[...d].sort(()=>Math.random()-.5).slice(0,30);$("#bIn").value=p.map(r=>r.text.replace(/\s+/g," ")).join("\n");showPane("own")}});
+
+// ---- funnel
+(function(){Promise.all([fetch("data/corpus.json").then(r=>r.json())]).then(([all])=>{
+ const S=all.filter(r=>r.inScope);
+ const F=[["Need arises","A home need comes up in the 90 days",["N1","N2"]],["UC comes to mind","The customer thinks of Urban Company for it",["A1"]],["Chosen over local","UC picked over a known local provider or DIY",["C1","C2","C3","C4"]],["Delivered well","The booking happens and goes right",["F1","F2","F3","F4","Q1","Q2","Q3"]],["Counts as a rebooking","Warranty, support and refunds don't push them away",["R1","R2","R3"]]];
+ const cnt=F.map(f=>S.filter(r=>f[2].some(c=>r.codes.includes(c))).length),mx=Math.max(...cnt,1);
+ $("#funnel").innerHTML=F.map((f,i)=>`<div class="fstep" tabindex="0"><span class="n">${i+1}</span><span class="t"><b>${f[0]}</b><small>${f[1]}</small></span><span class="bar2"><i style="width:${cnt[i]/mx*100}%"></i></span><span class="c">${cnt[i]}</span></div>`).join("");
+ document.querySelectorAll(".fstep").forEach(e=>e.onclick=()=>e.classList.toggle("open"))})})();
+const TOUR=[["Try the engine","Home","Paste a review and watch the AI code it","home",["Three tabs: Try the engine, Your data and Shared data","Every reason needs an exact quote","Download the results as a file"],"tryit"],
+["Where customers drop out","Home","Five steps from 'need arises' to 'counts as a rebooking'","home",["See how many posts hit each step","Early steps are thin: silent non-returners do not post"],"funnel"],
+["Findings","Findings","What drives people away or back, ranked","findings",["Two biases and how the engine handles them","Opportunities, and loud vs decisive","Returners vs leavers","Categories"],null],
+["Brief questions","Brief questions","Each question from the brief, answered or marked 'cannot tell'","questions",["Green = answered, amber = partly, red = cannot be seen in public posts"],null],
+["Method & checks","Method & checks","How it was built and how accurate it is","method",["Golden set: 18 of 20 reasons found, 16 of 20 moods matched","Three corrected AI outputs","Known limits"],null]];
+let ti=0;
+function drawTour(){$("#tsteps").innerHTML=TOUR.map((t,i)=>`<button type="button" class="${i===ti?"on":""}" data-i="${i}"><i>${i+1}</i>${esc(t[0])}</button>`).join("");
+ const t=TOUR[ti];$("#tnum").textContent="Step "+(ti+1)+" of "+TOUR.length;$("#ttitle").textContent=t[1]==="Home"?t[0]:t[1];$("#ttext").textContent=t[2];$("#tlist").innerHTML=t[4].map(x=>`<li>${esc(x)}</li>`).join("");
+ $("#tprev").disabled=ti===0;$("#tnext").disabled=ti===TOUR.length-1;
+ document.querySelectorAll("#tsteps button").forEach(b=>b.onclick=()=>{ti=+b.dataset.i;drawTour()})}
+$("#tprev").onclick=()=>{ti=Math.max(0,ti-1);drawTour()};$("#tnext").onclick=()=>{ti=Math.min(TOUR.length-1,ti+1);drawTour()};
+$("#tgo").onclick=()=>{const t=TOUR[ti];if(t[5]){if((location.hash.slice(1)||"home")!=="home"){location.hash="home"}setTimeout(()=>document.getElementById(t[5]).scrollIntoView({behavior:"smooth"}),60)}else location.hash=t[3]};
+drawTour();
+$("#ctaTry").onclick=()=>{showPane("try");const e=document.getElementById("tryit");e.scrollIntoView({behavior:"smooth"});setTimeout(()=>{const x=$("#inp");x&&x.focus({preventScroll:true})},500)};
+$("#ctaTour").onclick=()=>document.getElementById("tour").scrollIntoView({behavior:"smooth"});
+
+document.querySelectorAll("#subnav button").forEach(b=>b.onclick=()=>document.getElementById(b.dataset.t).scrollIntoView({behavior:"smooth"}));
+
+// ---- pages
+function route(){const p=(location.hash.slice(1)||"home");const pg=document.querySelector('.page[data-page="'+p+'"]')?p:"home";
+ document.querySelectorAll(".page").forEach(e=>e.classList.toggle("on",e.dataset.page===pg));
+ document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("on",a.dataset.p===pg));document.getElementById("hero").style.display=pg==="home"?"block":"none";window.scrollTo(0,0)}
+window.addEventListener("hashchange",route);route();
 
 fetch("data/influence.json").then(r=>r.json()).then(j=>{
   const b=(p,c)=>`<div class="track" style="display:inline-block;width:100%;background:#e8e8e2;border-radius:4px;height:12px;overflow:hidden"><div style="width:${Math.min(100,p*2.5)}%;height:100%;background:${c}"></div></div>`;
