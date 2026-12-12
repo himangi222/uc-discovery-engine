@@ -184,6 +184,8 @@ a{color:var(--acc)}
     <label>Source <select id="fSrc"></select></label>
     <label>Category <select id="fCat"></select></label>
     <label>Reason <select id="fCode"></select></label>
+    <label>Search <input id="fQ" type="search" placeholder="e.g. refund, AC, warranty" style="padding:8px;border:1px solid var(--line);border-radius:10px;min-width:180px"></label>
+    <button type="button" id="dlCorpus" class="ghost">Download all coded posts (CSV)</button>
   </div>
   <p class="note" id="exCount"></p><div id="exList"></div></section>
 </div><div class="page" data-page="method"><div class="pagehead"><h1>Method &amp; checks</h1><p>How it was built, how accurate it is, what it cannot do.</p></div><section id="method"><h2>Method and quality checks</h2><div class="card" id="methodBox"></div></section>
@@ -277,12 +279,14 @@ function init(all,cb,val){
   $("#fCat").innerHTML="<option value=''>All</option>"+uniq(all.map(r=>r.group)).map(x=>`<option>${esc(x)}</option>`).join("");
   $("#fCode").innerHTML="<option value=''>All</option>"+cb.map(c=>`<option value="${c.code}">${c.code} · ${esc(c.label)}</option>`).join("");
   function draw(){
-    const s=$("#fSrc").value,g=$("#fCat").value,c=$("#fCode").value;
-    const L=all.filter(r=>(!s||r.source===s)&&(!g||r.group===g)&&(!c||r.codes.includes(c)));
+    const s=$("#fSrc").value,g=$("#fCat").value,c=$("#fCode").value,q=($("#fQ").value||"").toLowerCase().trim();
+    const L=all.filter(r=>(!s||r.source===s)&&(!g||r.group===g)&&(!c||r.codes.includes(c))&&(!q||r.text.toLowerCase().includes(q)));
     $("#exCount").textContent=`${L.length} posts match. Showing the first 25.`;
     $("#exList").innerHTML=L.slice(0,25).map(r=>`<div class="card"><div class="note">${esc(r.id)} · ${esc(r.source)} · ${esc(r.date||"")} · ${esc(r.group)} · ${esc(r.sentiment)}${r.inScope?"":" · <b>out of scope</b>"}${r.verified?"":" · <b>web-indexed, unverified</b>"}</div><p style="margin:6px 0">${esc(r.text.slice(0,420))}${r.text.length>420?"…":""}</p>${r.codes.map(x=>`<span class="chip" title="${esc(lab[x]?.label||"")}">${x} ${esc(lab[x]?.label||"")}</span>`).join("")}</div>`).join("");
   }
-  ["#fSrc","#fCat","#fCode"].forEach(i=>$(i).addEventListener("change",draw)); draw();
+  ["#fSrc","#fCat","#fCode"].forEach(i=>$(i).addEventListener("change",draw));$("#fQ").addEventListener("input",draw);
+  $("#dlCorpus").onclick=()=>{const q=s=>'"'+String(s==null?"":s).replace(/"/g,'""')+'"';const rows=["id,source,checked_against_screenshot,date,category,voice,mood,journey_stage,stated_behaviour,reason_codes,in_scope,text"].concat(all.map(r=>[r.id,q(r.source),r.verified,q(r.date),q(r.group),q(r.voice),r.sentiment,q(r.stage),q(r.behaviour),q(r.codes.join(" ")),r.inScope,q(r.text)].join(",")));const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([rows.join("\n")],{type:"text/csv"}));a.download="uc_discovery_coded_posts.csv";a.click()};
+  draw();
 
   // ---- method
   $("#methodBox").innerHTML=`<ol class="steps"><li><b>Gather:</b> public App Store, Google Play, Instagram, Reddit and YouTube posts, captured as screenshots and read with OCR. No logged-in Urban Company pages and no app scraping.</li>
@@ -292,7 +296,7 @@ function init(all,cb,val){
    <h3 style="font-size:1.05rem">Quality checks</h3>
    <p>Human golden set: ${val.goldenLabelled?`${val.goldenLabelled} posts hand-labelled blind (the labeller did not see the AI's codes). The reason the labeller chose was among the AI's codes for <b>${val.lenient} of ${val.goldenLabelled} (${Math.round(val.lenient/val.goldenLabelled*100)}%)</b>; it was the AI's <i>first</i> code for ${val.strict} (${Math.round(val.strict/val.goldenLabelled*100)}%); sentiment matched ${val.sentiment} (${Math.round(val.sentiment/val.goldenLabelled*100)}%). Read the AI's code list, not just its first code. Only 20 posts, so rough.</p><ul>${val.misses.map(m=>`<li><b>${m.id}</b>: human ${esc(m.you)}; AI ${esc(m.ai)}. ${esc(m.note)}</li>`).join("")}</ul>`:"<b>pending</b>."}
    <p>Errors already caught in earlier AI analysis are listed in the Evidence Log.</p>
-   <p class="note">Limits: self-selected posts; star ratings not readable in screenshots; staff and reviewer names removed; 11 web-indexed posts are shown but not used in scores.</p>`;
+   <p><b>Why 235 posts and not thousands:</b> every post here was captured from a screenshot and read by hand, so each one can be checked against its source. Bulk collection would give a bigger pile but needs scraping, which the brief rules out. Volume was traded for verifiability. The shared dataset above can be run through the engine as a larger, separate check.</p><p class="note">Limits: self-selected posts; star ratings not readable in screenshots; staff and reviewer names removed; 11 web-indexed posts are shown but not used in scores.</p>`;
 }
 
 function showPane(p){document.querySelectorAll(".pane").forEach(e=>e.classList.toggle("on",e.id===p));document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("on",b.dataset.p===p))}
