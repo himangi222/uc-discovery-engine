@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Urban Company Discovery Engine</title>
+<style>
+:root{--bg:#f6f5fb;--card:#fff;--ink:#17152b;--mute:#5d5a75;--line:#e3e0f0;--acc:#4b3bb8;--acc-d:#2f2480;--acc-l:#ece9fb;--acc2:#e69f00;--warn:#b3261e;--ok:#146c43}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;font:16px/1.6 "Inter",system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(135deg,#2f2480 0%,#4b3bb8 60%,#6a56e0 100%);color:#fff;padding:36px 18px 44px}
+header .in{max-width:980px;margin:0 auto}
+header .eyebrow{display:inline-block;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;background:rgba(255,255,255,.16);padding:4px 12px;border-radius:999px;margin-bottom:12px}
+header h1{margin:0 0 10px;font-size:clamp(1.7rem,6vw,2.5rem);line-height:1.15;letter-spacing:-.02em}
+header p{margin:0;color:#e4e0fb;max-width:720px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:22px;max-width:760px}
+@media(min-width:640px){.stats{grid-template-columns:repeat(4,1fr)}}
+.stat{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:12px 14px}
+.stat b{display:block;font-size:1.6rem;line-height:1.1}.stat span{font-size:.82rem;color:#e4e0fb}
+main{max-width:980px;margin:0 auto;padding:0 14px 70px}
+nav{position:sticky;top:0;z-index:5;display:flex;gap:8px;overflow-x:auto;padding:10px 14px;margin:0 -14px;background:rgba(246,245,251,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav a{flex:0 0 auto;padding:7px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--acc-d);text-decoration:none;font-size:.92rem;font-weight:500}
+nav a:hover{background:var(--acc-l)}
+section{margin-top:38px}
+h2{font-size:1.4rem;margin:0 0 6px;letter-spacing:-.01em}
+.sub{color:var(--mute);margin:0 0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:12px;box-shadow:0 1px 2px rgba(47,36,128,.05),0 6px 18px rgba(47,36,128,.05)}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(270px,1fr))}
+.kpi{font-size:2.3rem;font-weight:800;line-height:1.1;color:var(--acc-d);letter-spacing:-.02em}
+.tag{display:inline-block;font-size:.8rem;font-weight:600;padding:3px 10px;border-radius:999px;border:1px solid;margin-bottom:8px}
+.t-ok{color:var(--ok);border-color:var(--ok);background:#e8f5ee}.t-part{color:#8a5a00;border-color:#c98a00;background:#fff6e0}.t-no{color:var(--warn);border-color:var(--warn);background:#fdeceb}
+details.card summary{cursor:pointer;font-weight:600;list-style:none}
+details.card summary::-webkit-details-marker{display:none}
+details.card summary:before{content:"+";display:inline-block;width:22px;height:22px;line-height:20px;text-align:center;border-radius:50%;background:var(--acc-l);color:var(--acc-d);margin-right:10px}
+details[open].card summary:before{content:"–"}
+.bar{display:flex;align-items:center;gap:10px;margin:8px 0;font-size:.95rem}
+.bar .lab{flex:0 0 46%;min-width:0}.bar .track{flex:1;background:var(--acc-l);border-radius:99px;height:14px;overflow:hidden}
+.bar .fill{height:100%;background:linear-gradient(90deg,var(--acc),#7b69ea);border-radius:99px}.bar .num{flex:0 0 44px;text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.stack{display:flex;height:22px;border-radius:99px;overflow:hidden;margin:8px 0}.stack span{display:block;height:100%}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.9rem;color:var(--mute)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+table{width:100%;border-collapse:collapse;font-size:.93rem}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--acc-l);color:var(--acc-d);font-weight:600;white-space:nowrap}
+.scroll{overflow-x:auto}
+.quote{border-left:4px solid var(--acc2);background:#fffaf0;border-radius:0 10px 10px 0;padding:8px 12px;margin:10px 0;color:#33312f;font-size:.95rem}
+.quote small{display:block;color:var(--mute)}
+select,textarea,button,input{font:inherit}
+select{padding:9px;border:1px solid var(--line);border-radius:10px;background:#fff;max-width:100%}
+textarea{width:100%;min-height:130px;padding:12px;border:1px solid var(--line);border-radius:12px;background:#fcfcff}
+textarea:focus,select:focus{border-color:var(--acc)}
+button{background:var(--acc);color:#fff;border:0;border-radius:12px;padding:11px 20px;cursor:pointer;font-weight:600}
+button:hover{background:var(--acc-d)}button:disabled{opacity:.55;cursor:not-allowed}
+.chip{display:inline-block;background:var(--acc-l);border:1px solid #d5cff5;color:var(--acc-d);border-radius:8px;padding:3px 9px;margin:3px 4px 3px 0;font-size:.86rem}
+.note{font-size:.9rem;color:var(--mute)}
+.warn{background:#fdf1ef;border:1px solid #f0c4be;border-radius:12px;padding:12px;color:#6b1a14}
+ol.steps{padding-left:20px;margin:6px 0}ol.steps li{margin:6px 0}
+a{color:var(--acc)}:focus-visible{outline:3px solid #ffbf47;outline-offset:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0}
+</style>
+</head>
+<body>
+<header><div class="in">
+  <span class="eyebrow">Rebooking discovery engine</span>
+  <h1>Why customers do (or don't) come back to Urban Company</h1>
+  <p id="hdr">Loading…</p>
+  <div class="stats" id="stats"></div>
+</div></header>
+<main>
+<nav aria-label="Sections">
+  <a href="#bias">Two biases</a><a href="#questions">Brief questions</a><a href="#opps">Opportunities</a><a href="#decisive">Loud vs decisive</a>
+  <a href="#compare">Returners vs leavers</a><a href="#cats">Categories</a><a href="#try">Try the engine</a><a href="#own">Your data</a> <a href="#shared">Shared data</a><a href="#explore">Explore posts</a><a href="#method">Method &amp; checks</a>
+</nav>
+<p class="note">Public posts only. Nothing here is a rebooking rate: no post shows a first and a second booking date.</p>
+
+<section id="bias"><h2>How the engine handles the two biases</h2><p class="sub">The brief warns that public posts skew negative and that silent non-returners leave no trace.</p>
+  <div class="grid" id="biasCards"></div></section>
+
+<section id="questions"><h2>The brief's questions, one card each</h2><p class="sub">Each card says whether public posts can answer it. Tap a card to open it.</p><div id="qcards"></div></section>
+
+<section id="opps"><h2>Where the opportunity is</h2><p class="sub">Score = posts with this problem × how often it ends the relationship (1–3) × how much a customer-side tool could help without prices, discounts or acting on accounts (1–3). Verified posts only. A way to compare, not an estimate of impact.</p>
+  <div class="card" id="oppBars"></div></section>
+
+<section id="decisive"><h2>Loud vs decisive: what posts talk about, and what shows up when people discuss coming back</h2>
+<p class="sub">Blue = share of all verified posts. Orange = share of the posts where the writer states they came back, left or switched. A topic that is loud but not decisive is a weaker place to work on the 90-day metric. Small group, so directional only.</p>
+<div class="card scroll" id="decBox">Loading…</div><p class="note" id="decNote"></p></section>
+
+<section id="compare"><h2>Returners vs leavers, in their own words</h2><p class="sub">Posts where the writer states repeat use vs posts where they state they left. Small groups, so directional only.</p><div class="card scroll" id="cmp"></div></section>
+
+<section id="cats"><h2>By service category</h2><div class="card scroll" id="catTable"></div>
+  <p class="note">City, household type and how the customer first found Urban Company are almost never stated in public posts. The engine records them as "not stated" instead of guessing, and the survey asks them directly.</p></section>
+
+<section id="try"><h2>Try the engine live</h2><p class="sub">Paste any public post about home services. The AI codes it with the same codebook, and every code must come with an exact quote from your text.</p>
+  <div class="card">
+    <label for="inp"><b>Post text</b> (15–1500 characters)</label>
+    <textarea id="inp" placeholder="e.g. The AC technician came, but the leak returned in a week and support only sends a chatbot."></textarea>
+    <div class="row"><button id="go">Analyse this post</button><button id="ex" type="button" style="background:#fff;color:var(--acc);border:1px solid var(--acc)">Use an example</button></div>
+    <p class="note">Do not paste names, phone numbers or addresses.</p>
+    <div id="out" aria-live="polite"></div>
+  </div></section>
+
+<section id="own"><h2>Add your own dataset</h2><p class="sub">Paste posts (one per line) or upload a .csv or .txt file with a column called text, review or comment. Up to 30 posts at a time. Each is coded with the same codebook and quote check. Nothing is saved on the server.</p>
+ <div class="card"><textarea id="bIn" placeholder="One post per line"></textarea>
+ <div class="row"><input type="file" id="bFile" accept=".csv,.txt"><button id="bGo">Analyse all</button><button id="bDl" type="button" style="background:#fff;color:var(--acc);border:1px solid var(--acc)" disabled>Download results (CSV)</button></div>
+ <p class="note" id="bStat"></p><div id="bSum"></div><div class="scroll" id="bOut"></div></div></section>
+<section id="shared"><h2>Shared dataset (from another Fellow, used with permission)</h2><p class="sub">Not collected by the author of this engine and <b>not included</b> in any count, score or the golden set above. It is kept separate so the engine can be run on it as a second, independent check.</p>
+<div class="card"><div id="shInfo"></div><div class="row"><button id="shGo" type="button">Load 30 random posts into the analyser</button></div><p class="note">Pressing the button fills the "Add your own dataset" box. Source and star rating are shown in the table here only; the AI does not see the rating.</p></div></section>
+<section id="explore"><h2>Explore the posts</h2>
+  <div class="row">
+    <label>Source <select id="fSrc"></select></label>
+    <label>Category <select id="fCat"></select></label>
+    <label>Reason <select id="fCode"></select></label>
+  </div>
+  <p class="note" id="exCount"></p><div id="exList"></div></section>
+
+<section id="method"><h2>Method and quality checks</h2><div class="card" id="methodBox"></div></section>
+</main>
+
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+Promise.all([fetch("data/corpus.json").then(r=>r.json()),fetch("data/codebook.json").then(r=>r.json()),fetch("data/validation.json").then(r=>r.json())]).then(([all,cb,val])=>init(all,cb,val));
+
+function init(all,cb,val){
+  const lab=Object.fromEntries(cb.map(c=>[c.code,c]));
+  const S=all.filter(r=>r.inScope);
+  const V=S.filter(r=>r.verified);
+  const has=(r,list)=>list.some(c=>r.codes.includes(c));
+  const cnt=(arr,list)=>arr.filter(r=>has(r,list)).length;
+  const sources=[...new Set(all.map(r=>r.source.replace(/ \(.*\)/,"").replace(" / AppBrain","")))];
+  $("#hdr").textContent=`${all.length} public posts from ${new Set(all.map(r=>r.source.split(" (")[0].split(" /")[0])).size} source types, coded with a ${cb.length}-reason codebook. ${S.length} are customer experiences in scope; ${V.length} of those are checked against screenshots.`;
+
+  const nSig=S.filter(r=>/^(Repeat|Churn|Switched)/.test(r.behaviour)).length;
+  $("#stats").innerHTML=[[all.length,"public posts"],[S.length,"in scope"],[V.length,"screenshot-checked"],[nSig,"say they'd return or leave"]].map(([n,t])=>`<div class="stat"><b>${n}</b><span>${t}</span></div>`).join("");
+  // ---- bias
+  const neg=S.filter(r=>r.sentiment==="Negative").length, pos=S.filter(r=>r.sentiment==="Positive").length, mix=S.length-neg-pos;
+  const rep=S.filter(r=>r.behaviour.startsWith("Repeat")).length;
+  const noNeed=cnt(S,["N1","A1"]);
+  $("#biasCards").innerHTML=`
+   <div class="card"><span class="tag t-part">Bias 1 · Negativity</span>
+    <div class="kpi">${Math.round(neg/S.length*100)}% negative</div>
+    <div class="stack" role="img" aria-label="Negative ${neg}, mixed or neutral ${mix}, positive ${pos}">
+      <span style="width:${neg/S.length*100}%;background:#b3261e"></span><span style="width:${mix/S.length*100}%;background:#8a8a85"></span><span style="width:${pos/S.length*100}%;background:#146c43"></span></div>
+    <div class="legend"><span><i style="background:#b3261e"></i>Negative ${neg}</span><span><i style="background:#8a8a85"></i>Mixed/neutral ${mix}</span><span><i style="background:#146c43"></i>Positive ${pos}</span></div>
+    <p>How the engine handles it: it never reports a complaint share as a satisfaction rate; it codes <b>retention drivers</b> (P1–P5) next to problems, and reads the ${rep} posts that state repeat use separately (see "Returners vs leavers").</p></div>
+   <div class="card"><span class="tag t-no">Bias 2 · Silent non-returners</span>
+    <div class="kpi">${noNeed} of ${S.length}</div>
+    <p>posts say "I had no need" or "I forgot Urban Company". People who simply never came back do not write posts, so public data cannot see them.</p>
+    <p>How the engine handles it: it marks those questions <b>"not observable"</b>, shows zero rather than guessing, and routes them to the Round 1 survey and interviews.</p></div>`;
+
+  // ---- question cards
+  const quote=(r)=>`<div class="quote">${esc(r.text.slice(0,190))}${r.text.length>190?"…":""}<small>${esc(r.source.split(" (")[0])} · ${esc(r.id)}</small></div>`;
+  const pickQ=(codes,n=2)=>V.filter(r=>has(r,codes)&&r.text.length<260).slice(0,n).map(quote).join("");
+  const top=(arr,codesOnly)=>{const m={};arr.forEach(r=>r.codes.forEach(c=>{if(!codesOnly||codesOnly.includes(c))m[c]=(m[c]||0)+1}));return Object.entries(m).sort((a,b)=>b[1]-a[1])};
+  const bars=(pairs,tot)=>pairs.map(([c,n])=>`<div class="bar"><div class="lab">${esc(lab[c]?.label||c)}</div><div class="track"><div class="fill" style="width:${Math.min(100,n/tot*100*2.2)}%"></div></div><div class="num">${n}</div></div>`).join("");
+  const Q=[
+   ["What do customers expect once a booking is complete?","ok","Answered from data",
+    `<p>In their own accounts they expect three things to still work after the job: the <b>warranty or redo</b> to be honoured, a <b>human they can reach</b>, and <b>refunds or credits</b> to arrive on time.</p>${bars(top(S,["R1","R2","R3","F4","P4"]),S.length)}${pickQ(["R1","R2"])}`],
+   ["How do customers decide a home service is needed, and when?","no","Not observable in public posts",
+    `<p>Posts almost never describe how a need arose or how long they waited. Codes N1 (no need) and A1 (did not think of Urban Company) have <b>${noNeed}</b> posts. This is the central untested part of the metric.</p><p><b>Where it gets answered:</b> Round 1 survey ("Did you need another home service in the 90 days?") and the interviews.</p>`],
+   ["Who or what do they turn to for the same or a different service?","part","Partly answered",
+    `<p>Customers who stay describe a habit (one app for many categories) or a familiar professional. Customers who leave describe a known local provider or doing it themselves.</p>${bars(top(S,["P1","P2","C1","N2"]),S.length)}${pickQ(["C1"],2)}`],
+   ["Why did they or didn't they book again, in their own words?","ok","Answered from data",
+    `<p>Stated reasons, most common first (posts can carry several):</p>${bars(top(S).filter(([c])=>!["X1","X2","X3"].includes(c)).slice(0,8),S.length)}${pickQ(["R2","F2"],2)}`],
+   ["What do they do outside the app?","part","Thin evidence",
+    `<p>Only <b>${cnt(S,["C1","N2"])}</b> posts mention a local provider, direct contact or doing it themselves: a neighbour referral, a fixed masseuse, a Rs 300 local fix after a warranty failure, DIY beauty care. Neighbours, family and WhatsApp groups are barely mentioned. More Reddit city threads and interviews are needed.</p>${pickQ(["C1","N2"],2)}`],
+   ["What separates returners from non-returners?","part","Directional, small groups","<p>See the comparison table below. Returners describe habit, convenience and warranty comfort; leavers describe cancellations, unresolved support and price after a failure. Public posts cannot show actual rebooking.</p>"],
+   ["How do patterns differ by category, city, household and first discovery?","part","Category yes, others no",
+    `<p>By category: see the table below (InstaHelp has the most booking and cancellation complaints; AC and appliance repair have the most repeat-fault and warranty complaints). City, household type and how the customer found Urban Company are stated in almost no posts and are recorded as "not stated".</p>`],
+   ["What unmet needs show up consistently?","ok","Answered from data",
+    `<ul><li><b>A human route when something goes wrong</b> (${cnt(S,["R2"])} posts)</li><li><b>Booking certainty</b>: no cancellation or rescheduling of a confirmed slot (${cnt(S,["F2"])} posts)</li><li><b>Rebooking the same professional</b> (${cnt(S,["P2"])} posts mention a familiar professional; one says the rebook option now assigns someone new each time)</li><li><b>Clear scope before booking</b> and help choosing the right service (several Play Store reviews)</li><li><b>Warranty that holds</b> (${cnt(S,["R1"])} posts)</li></ul>`]
+  ];
+  const tg={ok:"t-ok",part:"t-part",no:"t-no"};
+  $("#qcards").innerHTML=Q.map(q=>`<details class="card"><summary>${esc(q[0])}</summary><div style="margin-top:10px"><span class="tag ${tg[q[1]]}">${q[2]}</span>${q[3]}</div></details>`).join("");
+
+  // ---- opportunity
+  const rows=cb.filter(c=>c.sev&&c.addr).map(c=>{const n=V.filter(r=>r.codes.includes(c.code)).length;return {c,n,score:n*c.sev*c.addr}}).sort((a,b)=>b.score-a.score);
+  const mx=rows[0].score;
+  $("#oppBars").innerHTML=rows.slice(0,10).map(x=>`<div class="bar"><div class="lab">${esc(x.c.label)}<br><span class="note">${x.n} posts × ${x.c.sev} × ${x.c.addr}</span></div><div class="track"><div class="fill" style="width:${x.score/mx*100}%"></div></div><div class="num">${x.score}</div></div>`).join("")+
+   `<p class="note">Severity and addressability are my judgement inputs, listed in the codebook. Change them and the ranking changes.</p>`;
+
+  // ---- compare
+  const A=S.filter(r=>r.behaviour.startsWith("Repeat")), B=S.filter(r=>r.behaviour==="Churn - stated"||r.behaviour==="Switched to alternative");
+  const share=(g,c)=>g.length?Math.round(g.filter(r=>r.codes.includes(c)).length/g.length*100)+"%":"–";
+  const cs=["P1","P3","P4","P5","P2","F2","R2","R1","Q2","C2"];
+  $("#cmp").innerHTML=`<table><tr><th>Reason</th><th>Stated repeat use (n=${A.length})</th><th>Stated left or switched (n=${B.length})</th></tr>${cs.map(c=>`<tr><td>${esc(lab[c].label)}</td><td>${share(A,c)}</td><td>${share(B,c)}</td></tr>`).join("")}</table>`;
+
+  // ---- category
+  const groups=[...new Set(S.map(r=>r.group))];
+  $("#catTable").innerHTML=`<table><tr><th>Category</th><th>Posts</th><th>% negative</th><th>Top problems</th></tr>${groups.map(g=>{const a=S.filter(r=>r.group===g);const t=top(a).filter(([c])=>!c.startsWith("P")&&!c.startsWith("X")).slice(0,3).map(([c,n])=>`${lab[c].label} (${n})`).join("; ");return `<tr><td>${esc(g)}</td><td>${a.length}</td><td>${Math.round(a.filter(r=>r.sentiment==="Negative").length/a.length*100)}%</td><td>${esc(t)}</td></tr>`}).join("")}</table>`;
+
+  // ---- explore
+  const uniq=a=>[...new Set(a)].sort();
+  $("#fSrc").innerHTML="<option value=''>All</option>"+uniq(all.map(r=>r.source)).map(x=>`<option>${esc(x)}</option>`).join("");
+  $("#fCat").innerHTML="<option value=''>All</option>"+uniq(all.map(r=>r.group)).map(x=>`<option>${esc(x)}</option>`).join("");
+  $("#fCode").innerHTML="<option value=''>All</option>"+cb.map(c=>`<option value="${c.code}">${c.code} · ${esc(c.label)}</option>`).join("");
+  function draw(){
+    const s=$("#fSrc").value,g=$("#fCat").value,c=$("#fCode").value;
+    const L=all.filter(r=>(!s||r.source===s)&&(!g||r.group===g)&&(!c||r.codes.includes(c)));
+    $("#exCount").textContent=`${L.length} posts match. Showing the first 25.`;
+    $("#exList").innerHTML=L.slice(0,25).map(r=>`<div class="card"><div class="note">${esc(r.id)} · ${esc(r.source)} · ${esc(r.date||"")} · ${esc(r.group)} · ${esc(r.sentiment)}${r.inScope?"":" · <b>out of scope</b>"}${r.verified?"":" · <b>web-indexed, unverified</b>"}</div><p style="margin:6px 0">${esc(r.text.slice(0,420))}${r.text.length>420?"…":""}</p>${r.codes.map(x=>`<span class="chip" title="${esc(lab[x]?.label||"")}">${x} ${esc(lab[x]?.label||"")}</span>`).join("")}</div>`).join("");
+  }
+  ["#fSrc","#fCat","#fCode"].forEach(i=>$(i).addEventListener("change",draw)); draw();
+
+  // ---- method
+  $("#methodBox").innerHTML=`<ol class="steps"><li><b>Gather:</b> public App Store, Google Play, Instagram, Reddit and YouTube posts, captured as screenshots and read with OCR. No logged-in Urban Company pages and no app scraping.</li>
+   <li><b>Code:</b> every post is coded against one fixed codebook (${cb.length} reasons tied to the metric: need arises → comes to mind → chosen over local → delivered → counts). The live tool above does this with Gemini, and each code needs an exact quote from the post, which the server checks. Codes with invented quotes are dropped and shown.</li>
+   <li><b>Compare and rank:</b> counts by reason, category and stated behaviour; opportunity score as above.</li>
+   <li><b>Account for bias:</b> see the top of this page.</li></ol>
+   <h3 style="font-size:1.05rem">Quality checks</h3>
+   <p>Human golden set: ${val.goldenLabelled?`${val.goldenLabelled} posts hand-labelled blind (the labeller did not see the AI's codes). The reason she chose was among the AI's codes for <b>${val.lenient} of ${val.goldenLabelled} (${Math.round(val.lenient/val.goldenLabelled*100)}%)</b>; it was the AI's <i>first</i> code for ${val.strict} (${Math.round(val.strict/val.goldenLabelled*100)}%); sentiment matched ${val.sentiment} (${Math.round(val.sentiment/val.goldenLabelled*100)}%). Read the AI's code list, not just its first code. Only 20 posts, so rough.</p><ul>${val.misses.map(m=>`<li><b>${m.id}</b>: human ${esc(m.you)}; AI ${esc(m.ai)}. ${esc(m.note)}</li>`).join("")}</ul>`:"<b>pending</b>."}
+   <p>Errors already caught in earlier AI analysis are listed in the Evidence Log.</p>
+   <p class="note">Limits: self-selected posts; star ratings not readable in screenshots; staff and reviewer names removed; 11 web-indexed posts are shown but not used in scores.</p>`;
+}
+
+// ---- live tool
+$("#ex").onclick=()=>{$("#inp").value="I booked AC servicing and the technician was fine, but the leak came back after a week. The warranty claim keeps getting closed by a chatbot and nobody calls me. I will call a local mechanic next time."};
+$("#go").onclick=async()=>{
+  const t=$("#inp").value.trim(), out=$("#out"), b=$("#go");
+  out.innerHTML=""; b.disabled=true; b.textContent="Analysing…";
+  try{
+    const r=await fetch("api/analyze",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text:t})});
+    const j=await r.json();
+    if(!r.ok){out.innerHTML=`<div class="warn">${esc(j.error||"Something went wrong")}${j.setup?" The site owner still needs to add the AI key.":""}</div>`;return}
+    const x=j.result;
+    out.innerHTML=`<div class="card" style="margin-top:12px"><p><b>Sentiment:</b> ${esc(x.sentiment)} · <b>Stage:</b> ${esc(x.journey_stage)} · <b>Stated behaviour:</b> ${esc(x.behaviour)} · <b>In scope:</b> ${x.in_scope?"yes":"no"} · <b>Confidence:</b> ${esc(x.confidence)}</p>
+     ${x.codes.map(c=>`<div class="quote"><b>${esc(c.code)} · ${esc(c.label||"")}</b><small>Evidence: "${esc(c.evidence)}"</small></div>`).join("")||"<p>No code could be supported by an exact quote.</p>"}
+     ${x.dropped_codes.length?`<p class="note">Dropped by the checker: ${x.dropped_codes.map(d=>esc(d.code)+" ("+esc(d.reason)+")").join(", ")}</p>`:""}
+     <p class="note"><b>Cannot tell from this post:</b> ${esc(x.not_observable||"whether they rebooked within 90 days")}. City: ${esc(x.city)}; household: ${esc(x.household)}; how they found Urban Company: ${esc(x.how_found_uc)}.</p>
+     <p class="note">Model ${esc(j.model)} · ${j.latency_ms} ms</p></div>`;
+  }catch(e){out.innerHTML=`<div class="warn">Network problem. Please try again.</div>`}
+  finally{b.disabled=false;b.textContent="Analyse this post"}
+};
+
+// ---- batch
+function parseCSV(t){const rows=[];let r=[],f="",q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}else if(c=='"')q=true;else if(c==","){r.push(f);f=""}else if(c=="\n"){r.push(f);rows.push(r);r=[];f=""}else if(c!="\r")f+=c}if(f||r.length){r.push(f);rows.push(r)}return rows}
+$("#bFile").onchange=async e=>{const f=e.target.files[0];if(!f)return;const t=await f.text();let L;
+ if(f.name.toLowerCase().endsWith(".csv")){const R=parseCSV(t);const h=(R[0]||[]).map(x=>x.trim().toLowerCase());let k=h.findIndex(x=>["text","review","comment","post","content"].includes(x));if(k<0)k=0;L=R.slice(1).map(r=>r[k]||"")}else L=t.split(/\n/);
+ $("#bIn").value=L.map(s=>s.replace(/\s+/g," ").trim()).filter(s=>s.length>=15).join("\n")};
+let bRows=[];
+$("#bGo").onclick=async()=>{
+ const L=$("#bIn").value.split("\n").map(s=>s.trim()).filter(s=>s.length>=15).slice(0,30);
+ if(!L.length){$("#bStat").textContent="Add at least one post of 15+ characters.";return}
+ bRows=[];$("#bOut").innerHTML="";$("#bSum").innerHTML="";$("#bGo").disabled=true;$("#bDl").disabled=true;
+ let done=0,idx=0;
+ async function worker(){while(idx<L.length){const i=idx++;const t=L[i];let row={n:i+1,text:t,sentiment:"",stage:"",behaviour:"",codes:"",error:""};
+  try{const r=await fetch("api/analyze",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text:t.slice(0,1500)})});const j=await r.json();
+   if(!r.ok)row.error=j.error||"failed";else{const x=j.result;row.sentiment=x.sentiment;row.stage=x.journey_stage;row.behaviour=x.behaviour;row.codes=x.codes.map(c=>c.code).join(" ");row.ev=x.codes.map(c=>c.code+': "'+c.evidence+'"').join(" | ")}}
+  catch(e){row.error="network"}
+  bRows[i]=row;done++;$("#bStat").textContent=`Analysed ${done} of ${L.length}…`}}
+ await Promise.all([worker(),worker()]);
+ const ok=bRows.filter(r=>!r.error);
+ $("#bStat").textContent=`Done. ${ok.length} analysed${ok.length<L.length?`, ${L.length-ok.length} failed`:""}.`;
+ const m={};ok.forEach(r=>r.codes.split(" ").filter(Boolean).forEach(c=>m[c]=(m[c]||0)+1));
+ const neg=ok.filter(r=>r.sentiment==="Negative").length;
+ const lb=window.__lab||{};
+ $("#bSum").innerHTML=ok.length?`<p><b>${Math.round(neg/ok.length*100)}% negative</b> of ${ok.length}. Most common reasons:</p>`+Object.entries(m).sort((a,b)=>b[1]-a[1]).slice(0,8).map(([c,n])=>`<div class="bar"><div class="lab">${esc(c)} ${esc(lb[c]||"")}</div><div class="track"><div class="fill" style="width:${n/ok.length*100}%"></div></div><div class="num">${n}</div></div>`).join(""):"";
+ $("#bOut").innerHTML=`<table><tr><th>#</th><th>Post</th><th>Mood</th><th>Reasons</th></tr>${bRows.map(r=>`<tr><td>${r.n}</td><td>${esc(r.text.slice(0,160))}${r.text.length>160?"…":""}</td><td>${esc(r.sentiment||r.error)}</td><td>${esc(r.codes)}</td></tr>`).join("")}</table>`;
+ $("#bGo").disabled=false;$("#bDl").disabled=!ok.length};
+$("#bDl").onclick=()=>{const q=s=>'"'+String(s||"").replace(/"/g,'""')+'"';const c=["n,text,sentiment,journey_stage,behaviour,codes,evidence,error"].concat(bRows.map(r=>[r.n,q(r.text),r.sentiment,r.stage,q(r.behaviour),r.codes,q(r.ev),r.error].join(","))).join("\n");
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([c],{type:"text/csv"}));a.download="engine_results.csv";a.click()};
+fetch("data/codebook.json").then(r=>r.json()).then(cb=>{window.__lab=Object.fromEntries(cb.map(c=>[c.code,c.label]))});
+
+fetch("data/shared_dataset.json").then(r=>r.json()).then(d=>{const c={};d.forEach(r=>c[r.source]=(c[r.source]||0)+1);
+ const low=d.filter(r=>r.source==="Play Store"&&+r.rating<=2).length,ps=d.filter(r=>r.source==="Play Store").length;
+ $("#shInfo").innerHTML=`<p><b>${d.length}</b> posts: ${Object.entries(c).map(([k,v])=>k+" "+v).join(", ")}. Play Store posts rated 1–2★: ${Math.round(low/ps*100)}% (the real listing is about 4% one-star), so this sample over-represents complaints.</p>`;
+ $("#shGo").onclick=()=>{const p=[...d].sort(()=>Math.random()-.5).slice(0,30);$("#bIn").value=p.map(r=>r.text.replace(/\s+/g," ")).join("\n");location.hash="own"}});
+
+fetch("data/influence.json").then(r=>r.json()).then(j=>{
+  const b=(p,c)=>`<div class="track" style="display:inline-block;width:100%;background:#e8e8e2;border-radius:4px;height:12px;overflow:hidden"><div style="width:${Math.min(100,p*2.5)}%;height:100%;background:${c}"></div></div>`;
+  let h='<table><tr><th>Topic</th><th style="width:34%">All verified posts</th><th style="width:34%">Posts about coming back or leaving</th></tr>';
+  for(const r of j.rows){h+=`<tr><td><b>${esc(r.code)}</b> ${esc(r.name)}</td><td>${b(r.allPct,"#1f4e9c")} ${r.allPct}% (${r.all})</td><td>${b(r.sigPct,"#e69f00")} ${r.sigPct}% (${r.sig})</td></tr>`}
+  $("#decBox").innerHTML=h+"</table>";
+  $("#decNote").textContent=`All verified posts: ${j.nAll}. Posts where the writer states repeat use, intent to repeat, leaving or switching: ${j.nSig}. Topics with fewer than 5 posts are left out. Percentages are shares of each group, so one post can count under several topics.`;
+}).catch(()=>{$("#decBox").textContent="Could not load."});
+</script>
+</body>
+</html>
